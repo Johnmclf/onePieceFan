@@ -1,0 +1,383 @@
+@font-face {
+    font-family: 'OnePiece';
+    src: url('fonts/onepiecefont.ttf') format('truetype');
+}
+
+html, body {
+    margin: 4px;
+    padding: 0;
+    overflow-x: hidden; /* empêche le scroll horizontal */
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    color: #3b2f2f;
+}
+
+/* Header */
+header {
+    color: rgb(252, 0, 0);
+    padding: 20px;
+    text-align: center;
+    background-color: white;
+    border-bottom: #96918048 1px solid;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin: 0;
+    margin-bottom: 20px;
+    font-family: 'OnePiece',sans-serif;
+}
+
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+nav a:hover {
+    color: goldenrod;
+    text-decoration: underline solid goldenrod;
+}
+
+/* Sections */
+section {
+    padding: 40px;
+    text-align: center;
+}
+
+#presentation {
+    background: rgb(255, 255, 255);
+    background-size: cover;
+    max-width: 600px;
+    text-align: start;
+    margin: 20px auto;
+    border: solid rgba(151, 151, 151, 0.26) 1px;
+}
+
+#titreMap {
+    text-align: start;
+    max-width: 600px; 
+    margin: 20px auto;
+    width: 100vh;
+}
+
+#titreMap h2{
+    margin: 20px;
+}
+
+#map-section {
+    background: url(./img/fond_carte.webp) no-repeat center center;
+    background-size: cover;
+    border: solid rgba(151, 151, 151, 0.26) 1px;
+    max-width: 600px;
+    margin: 0 auto;      
+    text-align: center;
+    position: relative;
+    z-index: 0;
+}
+
+#map-section h2 {
+    font-family: 'OnePiece', sans-serif;
+    color: rgb(252, 0, 0);
+    font-size: xx-large;
+    margin-top: -10px;
+}
+
+#map {
+    width: min(80vw, 500px);  /* max 500px, sinon 90% de la largeur écran */
+    height: min(80vw, 500px); /* même valeur que width pour un carré */
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #8b4513;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+
+#personnages {
+    background: rgb(255, 255, 255);
+    background-size: cover;
+    max-width: 600px; 
+    text-align: start;
+    margin: 20px auto; 
+    border: solid rgba(151, 151, 151, 0.26) 1px;
+}
+
+#personnages h2 {
+    margin-top: -20px;
+    margin-bottom: 30px;
+}
+
+/* Carrousel */
+.carousel {
+  width: 95%;
+  margin-left: auto;
+  margin-right: auto;      
+  position: relative;
+}
+
+ul.slides {
+    display: block;
+    position: relative;
+    height: 450px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+}
+
+.slides * {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+ul.slides input {
+    display: none;
+}
+
+.slide-container {
+    display: block;
+}
+
+.slide-image {
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    opacity: 0;
+    transition: all .7s ease-in-out;
+}
+
+.fiche {
+    background: url('https://www.transparenttextures.com/patterns/parchment.png') repeat;
+    border: 1px solid #b8b8b871;
+    border-radius: 15px;
+    padding: 20px;
+    max-width: 400px;
+    width: 90%;          /* prend toute la largeur disponible */
+    margin-left: auto;
+    margin-right: auto;  
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+
+}
+
+.fiche img {
+    max-height: 200px;
+    max-width: 250px;
+    border-radius: 10px;
+    border: 2px solid #d4af37;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 15px;
+}
+
+.fiche h3 {
+    font-family: 'Pirata One', cursive;
+    font-size: 1.5rem;
+    color: #8b4513;
+    margin-bottom: 10px;
+}
+
+.fiche p {
+    font-size: 1rem;
+    color: #3b2f2f;
+}
+
+/* Navigation */
+.carousel-controls {
+    position: absolute;
+    top: 40%;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    font-size: 100px;
+    line-height: 600px;
+    color: #464545;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+}
+
+.carousel-controls label {
+    display: none;
+    position: absolute;
+    padding: 0 20px;
+    opacity: 0;
+    transition: opacity .2s;
+    cursor: pointer;
+    pointer-events: all;
+}
+
+.slide-image:hover + .carousel-controls label {
+    opacity: 0.5;
+}
+
+.carousel-controls label:hover {
+    opacity: 1;
+}
+
+.prev-slide { width: 49%; text-align: left; left: 0; }
+.next-slide { width: 49%; text-align: right; right: 0; }
+
+.carousel-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 20px;
+    z-index: 999;
+    text-align: center;
+}
+
+.carousel-dots .carousel-dot {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #3b3b3b;
+    opacity: 0.5;
+    margin: 5px;
+    cursor: pointer;
+}
+
+input:checked + .slide-container .slide-image {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 1s ease-in-out;
+}
+
+input:checked + .slide-container .carousel-controls label {
+    display: block;
+}
+
+input#img-1:checked ~ .carousel-dots label#img-dot-1,
+input#img-2:checked ~ .carousel-dots label#img-dot-2,
+input#img-3:checked ~ .carousel-dots label#img-dot-3 {
+    opacity: 1;
+}
+
+footer{
+    border-top: solid 1px rgba(155, 153, 153, 0.281);
+    text-align: center;
+    padding: 20px;
+}
+
+/* Conteneur tournant autour du centre */
+.orbite {
+  position: absolute;
+  margin-top: 25px;
+  top: 50%;
+  left: 50%;
+  width: min(80vw, 500px);
+  height: min(80vw, 500px);
+  transform: translate(-50%, -50%);
+  animation: tourner 12s linear infinite;
+  transform-origin: center center;
+  z-index: 10;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+/* Bateau placé sur la bordure et orienté tangentiellement */
+.bateau {
+  position: absolute;
+  transform: rotate(90deg);
+  width: 50px;
+  transform-origin: center center; /* colle à la bordure */
+}
+
+.leaflet-container {
+  z-index: 1 !important;
+}
+
+@keyframes tourner {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Icône burger */
+.menu-icon {
+  width: 40px;
+  cursor: pointer;
+  display: block;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+/* Sidebar cachée au départ */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px; /* cachée */
+  width: 200px;
+  height: 250px;
+  border-color: rgba(119, 119, 119, 0.425) solid 1px;
+  border-radius: 0 0 20px 0;
+  /*background: #222;*/
+  background: url(./img/fondSidebar.webp);
+  background-position: center;
+  color: white;
+  transition: left 0.3s ease;
+  padding-top: 60px;
+  z-index: 2000;
+}
+
+/* Quand ouverte */
+.sidebar.open {
+  left: 0;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.sidebar nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.2em;
+  margin: 10px 0;
+  transition: color 0.2s;
+}
+
+.sidebar nav a:hover {
+  color: #f02409;
+}
+
+/* Bouton fermer */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 2em;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* Cacher le nav desktop sur mobile si besoin */
+@media (max-width: 768px) {
+  .nav-desktop {
+    display: none;
+  }
+}

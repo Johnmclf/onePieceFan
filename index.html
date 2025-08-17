@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Piece Fan</title>
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Google Fonts Pirate Style -->
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="shortcut icon" href="./img/iconOP.png" type="image/x-icon">
+
+</head>
+<body>
+
+    <header>
+        <h1>One Piece Fan</h1>
+        <img src="./img/iconmenu.png" alt="Menu" class="menu-icon" id="menu-toggle">
+    </header>
+
+    <aside id="sidebar" class="sidebar">
+        <button class="close-btn" id="close-sidebar">&times;</button>
+        <nav>
+            <a href="#presentation">Présentation</a>
+            <a href="#map-section">Carte</a>
+            <a href="#personnages">Personnages</a>
+        </nav>
+    </aside>
+
+    <section id="presentation">
+        <h2>Présentation</h2>
+        <p>
+           Ce site te permet d'explorer l’univers de One Piece de manière dynamique. N’hésite pas à cliquer sur les marqueurs pour obtenir plus de détails sur les lieux.
+           Tu peux également consulter les fiches des différents personnages emblématiques de la série.
+        </p>
+    </section>
+
+    <div id="titreMap">
+        <h2>Map</h2>
+    </div>
+
+    <section id="map-section">
+        <h2>Carte de One Piece</h2>
+        <div id="map"></div>
+        <!-- Bateau en orbite -->
+        <div id="orbite" class="orbite">
+            <img src="./img/sunny.png" alt="Bateau" class="bateau">
+        </div>
+    </section>
+
+    <section id="personnages">
+        <h2>Personnages</h2>
+        <div class="carousel">
+            <ul class="slides">
+                <!-- Slide 1 -->
+                <input type="radio" name="radio-buttons" id="img-1" checked />
+                <li class="slide-container">
+                    <div class="slide-image">
+                        <div class="fiche">
+                            <img src="./img/luffy.jpg" alt="Monkey D. Luffy">
+                            <h3>Monkey D. Luffy</h3>
+                            <p>Capitaine des Chapeaux de Paille. Rêve de devenir le Roi des Pirates.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-controls">
+                        <label for="img-3" class="prev-slide"><span>&lsaquo;</span></label>
+                        <label for="img-2" class="next-slide"><span>&rsaquo;</span></label>
+                    </div>
+                </li>
+
+                <!-- Slide 2 -->
+                <input type="radio" name="radio-buttons" id="img-2" />
+                <li class="slide-container">
+                    <div class="slide-image">
+                        <div class="fiche">
+                            <img src="./img/zoro.jpg" alt="Roronoa Zoro">
+                            <h3>Roronoa Zoro</h3>
+                            <p>Épéiste légendaire qui manie trois sabres. Vise à devenir le meilleur au monde.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-controls">
+                        <label for="img-1" class="prev-slide"><span>&lsaquo;</span></label>
+                        <label for="img-3" class="next-slide"><span>&rsaquo;</span></label>
+                    </div>
+                </li>
+
+                <!-- Slide 3 -->
+                <input type="radio" name="radio-buttons" id="img-3" />
+                <li class="slide-container">
+                    <div class="slide-image">
+                        <div class="fiche">
+                            <img src="./img/sanji.jpg" alt="Sanji">
+                            <h3>Sanji</h3>
+                            <p>Cuisinier hors pair et maître du combat. Il rêve de trouver All Blue, mer légendaire où se croisent tous les poissons du monde.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-controls">
+                        <label for="img-2" class="prev-slide"><span>&lsaquo;</span></label>
+                        <label for="img-1" class="next-slide"><span>&rsaquo;</span></label>
+                    </div>
+                </li>
+
+                <!-- Dots -->
+                <div class="carousel-dots">
+                    <label for="img-1" class="carousel-dot" id="img-dot-1"></label>
+                    <label for="img-2" class="carousel-dot" id="img-dot-2"></label>
+                    <label for="img-3" class="carousel-dot" id="img-dot-3"></label>
+                </div>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <p>Micallef John</p>
+    </footer>
+
+
+    <script>
+
+        const menuToggle = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const closeBtn = document.getElementById('close-sidebar');
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.add('open');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+        });
+
+        // Ferme la sidebar quand on clique sur un lien
+        sidebar.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            });
+        });
+
+
+        // --- Leaflet ---
+
+        const imageWidth = 2000;  // largeur en pixels
+        const imageHeight = 1000; // hauteur en pixels
+
+        const bounds = [[0, 0], [imageHeight, imageWidth]];
+
+        const map = L.map('map', {
+            crs: L.CRS.Simple,
+            minZoom: 0,
+            maxZoom: 2,
+            zoomSnap: 0.25,
+            maxBounds: bounds,
+            maxBoundsViscosity: 1.0
+        });
+
+        L.imageOverlay('./img/GrandLine.jpg', bounds).addTo(map);
+
+        map.fitBounds(bounds);
+
+        map.on('drag', function () {
+            map.panInsideBounds(bounds, { animate: false });
+        });
+
+        function addMarker(position, titre, imageMarqueur, imagePopup, texte) {
+            const customIcon = L.divIcon({
+                html: `<img src="${imageMarqueur}" style="width:40px; height:40px; border-radius:50%; border:2px solid black;">`,
+                iconSize: [40, 40],
+                className: "" // enlever la classe par défaut
+            });
+
+            const marker = L.marker(position, { icon: customIcon }).addTo(map);
+
+            const popupContent = `
+                <div style="text-align:center; max-width:200px;">
+                    <h3>${titre}</h3>
+                    <img src="${imagePopup}" alt="${titre}" 
+                        style="width:150px; border-radius:8px; margin-bottom:10px;">
+                    <p>${texte}</p>
+                </div>
+            `;
+
+            marker.bindPopup(popupContent);
+        }
+
+        addMarker(
+            [620, 962], // Position (Y, X)
+            "Marie Joie", // Titre
+            "./img/iconGouvMond.webp", // Image du marqueur
+            "./img/imgMarieJoie.png", // Image du popup
+            "Marie Joie, la terre sacrée où vivent les Dragons Célestes."
+        );
+
+        addMarker(
+            [469, 866],
+            "Marineford",
+            "./img/iconMarine.png",
+            "./img/imgMarineFord.png",
+            "Quartier général de la Marine, célèbre pour la guerre contre Barbe Blanche."
+        );
+
+        addMarker(
+            [523, 686],
+            "Thriller Bark",
+            "./img/iconThrillerBark.webp",
+            "./img/imgThrillerBark.jpg",
+            "Thriller Bark, l’île fantôme où les ombres prennent vie."
+        );
+
+        addMarker(
+            [480, 1452],
+            "Whole Cake Island",
+            "./img/iconWallCake.webp",
+            "./img/imgWallCake.webp",
+            "Whole Cake Island, le royaume sucré de Big Mom où chaque dessert cache un danger."
+        );
+
+        addMarker(
+            [546, 1339],
+            "Dressrosa",
+            "./img/iconDoffi.jpg",
+            "./img/imgDressRosa.jpg",
+            "Dressrosa, l’île des mensonges où règne le marionnettiste Doflamingo."
+        );
+
+    </script>
+
+</body>
+</html>
